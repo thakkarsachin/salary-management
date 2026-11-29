@@ -147,7 +147,7 @@ export function InsightsPage() {
           <TextField
             select
             size="small"
-            label="Scope"
+            label="Country"
             value={countries ? departmentScope : ''}
             onChange={(event) => setParam('scope', event.target.value)}
             sx={{ minWidth: 200 }}
