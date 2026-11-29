@@ -225,7 +225,7 @@ export function EmployeesPage() {
                     {sortHeader('hire_date', 'Hire date')}
                     <TableCell align="right">Salary (local)</TableCell>
                     {sortHeader('salary_usd', 'Salary (USD)', 'right')}
-                    <TableCell align="right">
+                    <TableCell align="right" sx={{ position: 'relative' }}>
                       <Box component="span" sx={visuallyHidden}>
                         Actions
                       </Box>
@@ -271,15 +271,17 @@ export function EmployeesPage() {
   )
 }
 
+// Screen-reader-only text. Sizes are strings on purpose: in MUI `sx`, numbers between 0 and 1
+// are fractions (width: 1 === 100%), which made this span as wide as the viewport.
 const visuallyHidden = {
   border: 0,
   clip: 'rect(0 0 0 0)',
-  height: 1,
-  margin: -1,
+  height: '1px',
+  margin: '-1px',
   overflow: 'hidden',
   padding: 0,
   position: 'absolute',
-  width: 1,
+  width: '1px',
   whiteSpace: 'nowrap',
 } as const
 
