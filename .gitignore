@@ -10,6 +10,9 @@ htmlcov/
 *.sqlite3-*
 backend/staticfiles/
 .env
+.env.*
+!.env.example
+.vercel/
 
 # Node
 node_modules/

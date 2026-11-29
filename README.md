@@ -9,7 +9,7 @@ A web application for ACME's **HR Manager** to manage salary data for about **10
 | **Frontend** | React 19 · TypeScript · Vite · Material UI · TanStack Query · React Router |
 | **Tests** | pytest + factory_boy (92 tests, 100% coverage) · Vitest + Testing Library + MSW (62 tests) |
 
-📄 **Docs:** [Requirements](docs/requirements.md) · [Architecture](docs/architecture.md) · [Technical design](docs/design.md)
+📄 **Docs:** [Requirements](docs/requirements.md) · [Architecture](docs/architecture.md) · [Technical design](docs/design.md) · [Deployment](docs/deployment.md)
 
 ## Features
 
@@ -106,8 +106,8 @@ docs/                 requirements, architecture, design
 | `CORS_ALLOWED_ORIGINS` | Vite dev origins (local) | Comma-separated |
 | `VITE_API_BASE_URL` | `/api` | Frontend API base URL |
 
-Production: `gunicorn config.wsgi` behind HTTPS. Serve `frontend/dist` (from `npm run build`) as
-static files.
+Production: the hosted demo runs on Vercel (two projects + Neon Postgres); see [docs/deployment.md](docs/deployment.md).
+Elsewhere, run `gunicorn config.wsgi` behind HTTPS and serve `frontend/dist` as static files.
 
 ## Deliberately out of scope (v1)
 

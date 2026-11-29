@@ -1,4 +1,4 @@
-.PHONY: setup backend-setup frontend-setup migrate seed run-backend run-frontend test test-backend test-frontend lint
+.PHONY: demo-db-migrate demo-db-reset setup backend-setup frontend-setup migrate seed run-backend run-frontend test test-backend test-frontend lint
 
 PY := backend/.venv/bin/python
 
@@ -35,3 +35,10 @@ lint:
 	cd backend && .venv/bin/ruff check . && .venv/bin/ruff format --check apps config
 	npm --prefix frontend run lint
 	npm --prefix frontend run typecheck
+
+# Hosted demo database (Vercel + Neon). See docs/deployment.md.
+demo-db-migrate: ## Apply migrations to the hosted database
+	backend/scripts/remote-manage.sh migrate --noinput
+
+demo-db-reset: demo-db-migrate ## Reset the hosted demo to 10,000 fresh dummy employees
+	backend/scripts/remote-manage.sh seed_employees --count 10000 --seed 42 --clear

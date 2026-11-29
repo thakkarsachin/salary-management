@@ -1,0 +1,9 @@
+# Runtime dependencies (read by Vercel; dev extras are in requirements/dev.txt).
+Django>=6.1,<6.2
+djangorestframework>=3.18,<3.19
+django-filter>=25.1
+django-cors-headers>=4.7
+drf-spectacular>=0.28
+dj-database-url>=3.0
+gunicorn>=23.0
+psycopg[binary]>=3.2
