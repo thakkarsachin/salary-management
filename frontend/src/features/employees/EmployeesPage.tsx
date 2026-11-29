@@ -25,7 +25,7 @@ import {
   Typography,
 } from '@mui/material'
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import type { Employee } from '../../api/types'
 import { PageHeader } from '../../components/PageHeader'
 import { EmptyState, ErrorState, SkeletonRows } from '../../components/states'
@@ -65,6 +65,15 @@ export function EmployeesPage() {
   }
   const [toDelete, setToDelete] = useState<Employee | null>(null)
   const [toast, setToast] = useState<string | null>(null)
+
+  // The form page hands over a confirmation message through navigation state.
+  const location = useLocation()
+  const [seenLocationKey, setSeenLocationKey] = useState<string | null>(null)
+  if (location.key !== seenLocationKey) {
+    setSeenLocationKey(location.key)
+    const incoming = (location.state as { toast?: string } | null)?.toast
+    if (incoming) setToast(incoming)
+  }
 
   // Push the search box into the URL once the user pauses typing.
   useEffect(() => {
