@@ -9,6 +9,8 @@ A web application for ACME's **HR Manager** to manage salary data for about **10
 | **Frontend** | React 19 · TypeScript · Vite · Material UI · TanStack Query · React Router |
 | **Tests** | pytest + factory_boy (92 tests, 100% coverage) · Vitest + Testing Library + MSW (62 tests) |
 
+🌐 **Live demo:** https://salary-management-lake.vercel.app (public, dummy data, no login)
+
 📄 **Docs:** [Requirements](docs/requirements.md) · [Architecture](docs/architecture.md) · [Technical design](docs/design.md) · [Deployment](docs/deployment.md)
 
 ## Features
