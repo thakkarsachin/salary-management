@@ -6,6 +6,7 @@ from apps.core.views import HealthView
 
 api_v1 = [
     path("", include("apps.geography.urls")),
+    path("", include("apps.employees.urls")),
 ]
 
 urlpatterns = [
