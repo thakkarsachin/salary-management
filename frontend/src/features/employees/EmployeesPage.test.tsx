@@ -195,4 +195,14 @@ describe('EmployeesPage', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
     expect(screen.getByRole('row', { name: /Asha Rao/ })).toBeInTheDocument()
   })
+
+  it('confirms a save made on the form page', async () => {
+    serveEmployees([makeEmployee()])
+    const { router } = renderPage()
+    await screen.findByRole('row', { name: /Asha Rao/ })
+
+    await router.navigate('/employees', { state: { toast: 'Added Asha Rao' } })
+
+    expect(await screen.findByText('Added Asha Rao')).toBeInTheDocument()
+  })
 })
