@@ -54,6 +54,21 @@ describe('EmployeesPage', () => {
     expect(screen.getByText('10,000 employees')).toBeInTheDocument()
   })
 
+  it('shows each employee\'s employment type in readable form', async () => {
+    serveEmployees([
+      makeEmployee({ first_name: 'Asha', last_name: 'Rao', employment_type: 'contractor' }),
+      makeEmployee({ first_name: 'Tom', last_name: 'Hill', employment_type: 'part_time' }),
+      makeEmployee({ first_name: 'Ana', last_name: 'Lima', employment_type: 'full_time' }),
+    ])
+
+    renderPage()
+
+    expect(await screen.findByRole('columnheader', { name: 'Employment type' })).toBeInTheDocument()
+    expect(within(await screen.findByRole('row', { name: /Asha Rao/ })).getByText('Contractor')).toBeInTheDocument()
+    expect(within(screen.getByRole('row', { name: /Tom Hill/ })).getByText('Part-time')).toBeInTheDocument()
+    expect(within(screen.getByRole('row', { name: /Ana Lima/ })).getByText('Full-time')).toBeInTheDocument()
+  })
+
   it('searches after the user stops typing and resets to the first page', async () => {
     const requests = serveEmployees([makeEmployee()], 100)
     const { user, router } = renderPage('/employees?page=3')
