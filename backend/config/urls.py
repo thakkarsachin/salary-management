@@ -5,6 +5,7 @@ from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from apps.core.views import HealthView
 
 api_v1 = [
+    path("", include("apps.geography.urls")),
 ]
 
 urlpatterns = [
