@@ -124,60 +124,68 @@ export function EmployeesPage() {
       />
 
       <Paper>
-        <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ p: 2 }}>
-          <TextField
-            type="search"
-            label="Search employees"
-            placeholder="Name, email or employee code"
-            size="small"
-            value={searchInput}
-            onChange={(event) => setSearchInput(event.target.value)}
-            sx={{ flex: 1, minWidth: 240 }}
-            slotProps={{
-              input: {
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <SearchIcon fontSize="small" />
-                  </InputAdornment>
-                ),
-              },
+        <Stack spacing={2} sx={{ p: 2 }}>
+          <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
+            <TextField
+              type="search"
+              label="Search employees"
+              placeholder="Name, email or employee code"
+              size="small"
+              value={searchInput}
+              onChange={(event) => setSearchInput(event.target.value)}
+              sx={{ flex: 1 }}
+              slotProps={{
+                input: {
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <SearchIcon fontSize="small" />
+                    </InputAdornment>
+                  ),
+                },
+              }}
+            />
+            {hasFilters && !isEmpty && (
+              <Button onClick={handleClearFilters} sx={{ flexShrink: 0 }}>
+                Clear filters
+              </Button>
+            )}
+          </Stack>
+          <Box
+            sx={{
+              display: 'grid',
+              gap: 2,
+              gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', lg: 'repeat(4, 1fr)' },
             }}
-          />
-          <TextField
-            select
-            label="Country"
-            size="small"
-            value={params.country}
-            onChange={(event) => update({ country: event.target.value })}
-            sx={{ minWidth: 200 }}
           >
-            <MenuItem value="">All countries</MenuItem>
-            {countries.data?.map((country) => (
-              <MenuItem key={country.code} value={country.code}>
-                {country.name}
-              </MenuItem>
-            ))}
-          </TextField>
-          <TextField
-            select
-            label="Department"
-            size="small"
-            value={params.department}
-            onChange={(event) => update({ department: event.target.value })}
-            sx={{ minWidth: 200 }}
-          >
-            <MenuItem value="">All departments</MenuItem>
-            {lookups.data?.departments.map((department) => (
-              <MenuItem key={department} value={department}>
-                {department}
-              </MenuItem>
-            ))}
-          </TextField>
-          {hasFilters && !isEmpty && (
-            <Button onClick={handleClearFilters} sx={{ alignSelf: { md: 'center' } }}>
-              Clear filters
-            </Button>
-          )}
+            <FilterSelect
+              label="Country"
+              allLabel="All countries"
+              value={params.country}
+              onChange={(country) => update({ country })}
+              options={countries.data?.map((country) => ({ value: country.code, label: country.name }))}
+            />
+            <FilterSelect
+              label="Department"
+              allLabel="All departments"
+              value={params.department}
+              onChange={(department) => update({ department })}
+              options={lookups.data?.departments.map((department) => ({ value: department, label: department }))}
+            />
+            <FilterSelect
+              label="Job title"
+              allLabel="All job titles"
+              value={params.job_title}
+              onChange={(job_title) => update({ job_title })}
+              options={lookups.data?.job_titles.map((title) => ({ value: title, label: title }))}
+            />
+            <FilterSelect
+              label="Employment type"
+              allLabel="All employment types"
+              value={params.employment_type}
+              onChange={(employment_type) => update({ employment_type })}
+              options={lookups.data?.employment_types}
+            />
+          </Box>
         </Stack>
 
         {employees.isError && !data ? (
@@ -272,6 +280,37 @@ const visuallyHidden = {
   width: 1,
   whiteSpace: 'nowrap',
 } as const
+
+interface FilterSelectProps {
+  label: string
+  allLabel: string
+  value: string | undefined
+  onChange: (value: string) => void
+  /** Undefined while options are loading. */
+  options: { value: string; label: string }[] | undefined
+}
+
+/** A single-choice filter with an "All …" option. Keeps its label raised so the current choice is always visible. */
+function FilterSelect({ label, allLabel, value = '', onChange, options }: FilterSelectProps) {
+  return (
+    <TextField
+      select
+      label={label}
+      size="small"
+      // Show the URL value only once options exist, so MUI never sees an unknown value.
+      value={options ? value : ''}
+      onChange={(event) => onChange(event.target.value)}
+      slotProps={{ inputLabel: { shrink: true }, select: { displayEmpty: true } }}
+    >
+      <MenuItem value="">{allLabel}</MenuItem>
+      {options?.map((option) => (
+        <MenuItem key={option.value} value={option.value}>
+          {option.label}
+        </MenuItem>
+      ))}
+    </TextField>
+  )
+}
 
 function EmployeeRow({ employee, onDelete }: { employee: Employee; onDelete: (employee: Employee) => void }) {
   return (

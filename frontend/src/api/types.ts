@@ -64,6 +64,8 @@ export interface EmployeeListParams {
   search?: string
   country?: string
   department?: string
+  job_title?: string
+  employment_type?: string
   ordering?: string
 }
 

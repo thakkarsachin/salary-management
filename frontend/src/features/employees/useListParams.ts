@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router'
 import type { EmployeeListParams } from '../../api/types'
 
 export const DEFAULT_PAGE_SIZE = 25
-const FILTER_KEYS = ['search', 'country', 'department'] as const
+const FILTER_KEYS = ['search', 'country', 'department', 'job_title', 'employment_type'] as const
 
 /** Directory state lives in the URL so views are shareable and survive refresh. */
 export function useListParams() {
@@ -14,6 +14,8 @@ export function useListParams() {
       search: searchParams.get('search') ?? '',
       country: searchParams.get('country') ?? '',
       department: searchParams.get('department') ?? '',
+      job_title: searchParams.get('job_title') ?? '',
+      employment_type: searchParams.get('employment_type') ?? '',
       ordering: searchParams.get('ordering') ?? '',
       page: Number(searchParams.get('page')) || 1,
       page_size: Number(searchParams.get('page_size')) || DEFAULT_PAGE_SIZE,
