@@ -11,7 +11,7 @@ A web application for ACME's **HR Manager** to manage salary data for about **10
 
 🌐 **Live demo:** https://salary-management-lake.vercel.app (public, dummy data, no login)
 
-📄 **Docs:** [Requirements](docs/requirements.md) · [Architecture](docs/architecture.md) · [Technical design](docs/design.md) · [Deployment](docs/deployment.md)
+📄 **Docs:** [Requirements](docs/requirements.md) · [Architecture](docs/architecture.md) · [Technical design](docs/design.md)
 
 ## Features
 
@@ -108,7 +108,7 @@ docs/                 requirements, architecture, design
 | `CORS_ALLOWED_ORIGINS` | Vite dev origins (local) | Comma-separated |
 | `VITE_API_BASE_URL` | `/api` | Frontend API base URL |
 
-Production: the hosted demo runs on Vercel (two projects + Neon Postgres); see [docs/deployment.md](docs/deployment.md).
+Production: the hosted demo runs on Vercel (React app + Django API as two projects) with Neon Postgres.
 Elsewhere, run `gunicorn config.wsgi` behind HTTPS and serve `frontend/dist` as static files.
 
 ## Deliberately out of scope (v1)

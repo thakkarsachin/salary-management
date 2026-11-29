@@ -36,7 +36,7 @@ lint:
 	npm --prefix frontend run lint
 	npm --prefix frontend run typecheck
 
-# Hosted demo database (Vercel + Neon). See docs/deployment.md.
+# Hosted demo database (Vercel + Neon). Export DATABASE_URL first; see backend/scripts/remote-manage.sh.
 demo-db-migrate: ## Apply migrations to the hosted database
 	backend/scripts/remote-manage.sh migrate --noinput
 

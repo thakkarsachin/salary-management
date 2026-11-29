@@ -27,3 +27,6 @@ coverage/
 
 # Local tooling
 .claude/
+
+# Private docs
+docs/deployment.md

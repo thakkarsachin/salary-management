@@ -1,4 +1,4 @@
-"""Release step run during the Vercel production build (see docs/deployment.md).
+"""Release step run during the Vercel production build (backend/vercel.json buildCommand).
 
 Applies migrations, then seeds demo data only when the employee table is empty, so a redeploy
 never overwrites data. Preview builds are skipped so they can't touch the production database.
