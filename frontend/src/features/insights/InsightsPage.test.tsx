@@ -102,7 +102,7 @@ describe('InsightsPage', () => {
     expect(await within(table).findByRole('row', { name: /Sales/ })).toBeInTheDocument()
     expect(departmentRequests).toEqual([null])
 
-    await user.click(within(table).getByRole('combobox', { name: 'Scope' }))
+    await user.click(within(table).getByRole('combobox', { name: 'Country' }))
     await user.click(await screen.findByRole('option', { name: 'India' }))
 
     await waitFor(() => expect(departmentRequests.at(-1)).toBe('IN'))
