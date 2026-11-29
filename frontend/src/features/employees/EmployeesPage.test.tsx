@@ -258,4 +258,19 @@ describe('EmployeesPage', () => {
 
     expect(await screen.findByText('No employees match these filters')).toBeInTheDocument()
   })
+
+  it('keeps the screen-reader-only Actions header 1px wide so it cannot widen the page', async () => {
+    serveEmployees([makeEmployee()])
+    renderPage()
+    await screen.findByRole('row', { name: /Asha Rao/ })
+
+    const header = screen.getByRole('columnheader', { name: 'Actions' })
+    const style = getComputedStyle(within(header).getByText('Actions'))
+
+    expect(style.position).toBe('absolute')
+    expect(style.width).toBe('1px')
+    expect(style.height).toBe('1px')
+    // Anchor it inside the table's scroll box; otherwise it escapes the box and widens the page.
+    expect(getComputedStyle(header).position).toBe('relative')
+  })
 })
