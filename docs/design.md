@@ -129,8 +129,10 @@ for descending order. Sorting by `salary` only makes sense inside one country, s
   names the employee.
 - **Form:** visible labels, validation on blur, and server validation errors mapped to fields. The
   currency is shown next to the salary field and follows the selected country.
-- **Insights:** summary KPI cards, a by-country table, a country picker that drives the
-  by-job-title table, and a by-department table.
+- **Insights:** summary KPI cards, a by-country table (with inline bars comparing USD averages), a
+  country picker that drives the by-job-title table (defaults to the largest country; `?country=`),
+  and a by-department table with an optional country scope (`?scope=`). Each section loads and
+  fails on its own.
 - **States:** every data view has loading (skeleton), empty and error (with retry) states.
 
 ## 5. Testing strategy (TDD)
