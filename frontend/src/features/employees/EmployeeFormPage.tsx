@@ -18,6 +18,7 @@ import type { Employee } from '../../api/types'
 import { PageHeader } from '../../components/PageHeader'
 import { EmptyState } from '../../components/states'
 import { formatMoney } from '../../lib/format'
+import { EMPLOYMENT_TYPE_OPTIONS } from './employmentTypes'
 import { useCountries, useEmployee, useLookups, useSaveEmployee } from './queries'
 import {
   emptyForm,
@@ -173,7 +174,7 @@ function EmployeeForm({ employee }: { employee?: Employee }) {
             }}
           />
           <TextField select label="Employment type" {...fieldProps('employment_type')}>
-            {(lookups.data?.employment_types ?? [{ value: 'full_time', label: 'Full-time' }]).map((option) => (
+            {(lookups.data?.employment_types ?? EMPLOYMENT_TYPE_OPTIONS).map((option) => (
               <MenuItem key={option.value} value={option.value}>
                 {option.label}
               </MenuItem>

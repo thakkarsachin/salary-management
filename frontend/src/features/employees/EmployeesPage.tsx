@@ -31,11 +31,12 @@ import { PageHeader } from '../../components/PageHeader'
 import { EmptyState, ErrorState, SkeletonRows } from '../../components/states'
 import { formatCount, formatDate, formatMoney } from '../../lib/format'
 import { DeleteEmployeeDialog } from './DeleteEmployeeDialog'
+import { EMPLOYMENT_TYPE_LABELS } from './employmentTypes'
 import { useCountries, useEmployees, useLookups } from './queries'
 import { useListParams } from './useListParams'
 
 const SEARCH_DEBOUNCE_MS = 300
-const COLUMN_COUNT = 8
+const COLUMN_COUNT = 9
 
 type SortField = 'last_name' | 'hire_date' | 'salary_usd'
 
@@ -219,6 +220,7 @@ export function EmployeesPage() {
                     {sortHeader('last_name', 'Employee')}
                     <TableCell>Job title</TableCell>
                     <TableCell>Department</TableCell>
+                    <TableCell>Employment type</TableCell>
                     <TableCell>Country</TableCell>
                     {sortHeader('hire_date', 'Hire date')}
                     <TableCell align="right">Salary (local)</TableCell>
@@ -319,12 +321,21 @@ function EmployeeRow({ employee, onDelete }: { employee: Employee; onDelete: (em
         <Typography variant="body2" sx={{ fontWeight: 500 }}>
           {employee.full_name}
         </Typography>
-        <Typography variant="caption" color="text.secondary">
+        <Typography
+          variant="caption"
+          color="text.secondary"
+          noWrap
+          title={`${employee.employee_code} · ${employee.email}`}
+          sx={{ display: 'block', maxWidth: 200 }}
+        >
           {employee.employee_code} · {employee.email}
         </Typography>
       </TableCell>
       <TableCell>{employee.job_title}</TableCell>
       <TableCell>{employee.department}</TableCell>
+      <TableCell sx={{ whiteSpace: 'nowrap' }}>
+        {EMPLOYMENT_TYPE_LABELS[employee.employment_type] ?? employee.employment_type}
+      </TableCell>
       <TableCell>{employee.country_name}</TableCell>
       <TableCell sx={{ whiteSpace: 'nowrap' }}>{formatDate(employee.hire_date)}</TableCell>
       <TableCell align="right" sx={{ fontVariantNumeric: 'tabular-nums' }}>
@@ -333,7 +344,7 @@ function EmployeeRow({ employee, onDelete }: { employee: Employee; onDelete: (em
       <TableCell align="right" sx={{ fontVariantNumeric: 'tabular-nums' }}>
         {formatMoney(employee.salary_usd, 'USD')}
       </TableCell>
-      <TableCell align="right" sx={{ whiteSpace: 'nowrap' }}>
+      <TableCell align="right" sx={{ whiteSpace: 'nowrap', px: 1 }}>
         <Tooltip title="Edit">
           <IconButton component={Link} to={`/employees/${employee.id}/edit`} size="small" aria-label={`Edit ${employee.full_name}`}>
             <EditOutlined fontSize="small" />
