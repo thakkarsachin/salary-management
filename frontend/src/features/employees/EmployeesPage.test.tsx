@@ -88,13 +88,44 @@ describe('EmployeesPage', () => {
     await waitFor(() => expect(lastRequest(requests)).toMatchObject({ department: 'Sales' }))
   })
 
+  it('filters by job title', async () => {
+    const requests = serveEmployees([makeEmployee()])
+    const { user, router } = renderPage()
+    await screen.findByRole('row', { name: /Asha Rao/ })
+
+    await user.click(screen.getByRole('combobox', { name: 'Job title' }))
+    await user.click(await screen.findByRole('option', { name: 'Software Engineer' }))
+
+    await waitFor(() => expect(lastRequest(requests)).toMatchObject({ job_title: 'Software Engineer' }))
+    expect(router.state.location.search).toBe('?job_title=Software+Engineer')
+  })
+
+  it('filters by employment type using readable labels', async () => {
+    const requests = serveEmployees([makeEmployee()])
+    const { user, router } = renderPage()
+    await screen.findByRole('row', { name: /Asha Rao/ })
+
+    await user.click(screen.getByRole('combobox', { name: 'Employment type' }))
+    await user.click(await screen.findByRole('option', { name: 'Contractor' }))
+
+    await waitFor(() => expect(lastRequest(requests)).toMatchObject({ employment_type: 'contractor' }))
+    expect(router.state.location.search).toBe('?employment_type=contractor')
+  })
+
   it('restores filters, sorting and page from the URL', async () => {
     const requests = serveEmployees([makeEmployee()], 100)
 
-    renderPage('/employees?country=IN&ordering=-salary_usd&page=2')
+    renderPage('/employees?country=IN&job_title=Software+Engineer&employment_type=part_time&ordering=-salary_usd&page=2')
 
     await screen.findByRole('row', { name: /Asha Rao/ })
-    expect(lastRequest(requests)).toEqual({ country: 'IN', ordering: '-salary_usd', page: '2', page_size: '25' })
+    expect(lastRequest(requests)).toEqual({
+      country: 'IN',
+      job_title: 'Software Engineer',
+      employment_type: 'part_time',
+      ordering: '-salary_usd',
+      page: '2',
+      page_size: '25',
+    })
   })
 
   it('sorts by USD salary, highest first on the first click, then toggles', async () => {
@@ -121,7 +152,7 @@ describe('EmployeesPage', () => {
 
   it('offers to clear filters when nothing matches', async () => {
     serveEmployees([])
-    const { user, router } = renderPage('/employees?search=zzz&country=IN')
+    const { user, router } = renderPage('/employees?search=zzz&country=IN&job_title=QA+Engineer&employment_type=contractor')
 
     expect(await screen.findByText('No employees match these filters')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Clear filters' }))
@@ -204,5 +235,12 @@ describe('EmployeesPage', () => {
     await router.navigate('/employees', { state: { toast: 'Added Asha Rao' } })
 
     expect(await screen.findByText('Added Asha Rao')).toBeInTheDocument()
+  })
+
+  it('counts job title or employment type alone as an active filter', async () => {
+    serveEmployees([])
+    renderPage('/employees?employment_type=contractor')
+
+    expect(await screen.findByText('No employees match these filters')).toBeInTheDocument()
   })
 })
